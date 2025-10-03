@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Liguilla API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8080/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"display_name\":\"User Test\",\"email\":\"user@test.com\",\"password\":\"123456\"}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8080/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"user@test.com\",\"password\":\"123456\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tournaments",
+      "item": [
+        {
+          "name": "Create Tournament",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "http://localhost:8080/tournaments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Liga Test\",\"rounds\":1}"
+            }
+          }
+        },
+        {
+          "name": "Add Competitor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "http://localhost:8080/tournaments/1/competitors",
+            "body": { "mode": "raw", "raw": "{\"user_id\":2}" }
+          }
+        },
+        {
+          "name": "Generate Fixture",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "http://localhost:8080/tournaments/1/fixture:generate"
+          }
+        },
+        {
+          "name": "List Matches",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "http://localhost:8080/tournaments/1/matches"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "item": [
+        {
+          "name": "Report Match",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "http://localhost:8080/matches/1/report",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"localGoals\":2,\"awayGoals\":1,\"events\":[{\"competitorId\":1,\"type\":\"GOAL\"}]}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Standings",
+      "item": [
+        {
+          "name": "Get Standings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "http://localhost:8080/standings/1"
+          }
+        }
+      ]
+    }
+  ]
+}
